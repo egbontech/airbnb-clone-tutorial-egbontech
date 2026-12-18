@@ -159,4 +159,12 @@ const SAMPLE_VILLAS: Villa[] = [
     amenities: ["Private pool", "Lawn", "Verandah seating", "Living room", "Dining for 8", "Car parking", "Air conditioning"],
     rules: RULES, photos: pics("new-villa", 4), videos: ["/videos/new-villa-1.mp4"], createdAt: new Date(3),
   },
+  {
+    // shortcut: name, price, sizes and description are placeholders until the owner sends the real details.
+    _id: "villa-five", name: "Villa Five", location: "Udaipur, Rajasthan", price: 35000, guests: 10, bedrooms: 5, bathrooms: 5,
+    description:
+      "A hillside villa with a curved, lantern-lit pool, a waterfall wall and sculpted white garden walls. A shaded verandah with cane seating opens into a living room under woven bamboo pendants and a dining table for eight. Bedrooms are calm and spacious, with low platform beds, botanical art and large windows, and the en-suite bathrooms include sunken soaking tubs.",
+    amenities: ["Private pool", "Waterfall feature", "Sunken bathtubs", "Verandah seating", "Living room", "Dining for 8", "Lawn", "Air conditioning"],
+    rules: RULES, photos: pics("villa-five", 13), videos: ["/videos/villa-five-1.mp4", "/videos/villa-five-2.mp4"], createdAt: new Date(4),
+  },
 ];
