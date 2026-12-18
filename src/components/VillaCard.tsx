@@ -9,7 +9,7 @@ export default function VillaCard({ v, query = "" }: { v: Villa; query?: string 
     <Link href={`/villas/${v._id}${query}`} className="group block">
       <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-sand">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={v.photos[0] || PLACEHOLDER} alt={v.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+        <img src={v.photos[0] || PLACEHOLDER} alt={v.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {v.amenities.slice(0, 2).map((a) => (
             <span key={a} className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-ink backdrop-blur">{a}</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import Link from "next/link";
 import { Toaster } from "react-hot-toast";
+import { LuMessageCircle } from "react-icons/lu";
 import { BRAND, CONTACT, TAGLINE } from "@/lib/config";
 import "./globals.css";
 
@@ -47,6 +48,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <p className="border-t border-white/10 py-6 text-center text-xs text-ivory/50">© {new Date().getFullYear()} {BRAND}. All rights reserved.</p>
         </footer>
+        {CONTACT.whatsapp && (
+          <a href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"
+            className="fixed bottom-24 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-2xl text-white shadow-lg transition hover:scale-105 lg:bottom-6">
+            <LuMessageCircle />
+          </a>
+        )}
         <Toaster position="top-center" />
       </body>
     </html>

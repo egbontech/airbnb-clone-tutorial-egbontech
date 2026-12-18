@@ -14,6 +14,7 @@ export type Villa = {
   amenities: string[];
   rules?: string[];
   photos: string[]; // URLs
+  videos?: string[]; // mp4 URLs, each with a same-named .jpg poster
   hidden?: boolean;
   createdAt: Date;
 };
@@ -149,5 +150,13 @@ const SAMPLE_VILLAS: Villa[] = [
       "A modern two-storey villa with six en-suite bedrooms, a rooftop terrace and hill views on every side. The tiled pool deck has a pool slide, a waterfall and a floating day-bed, with a covered lounge and a wide lawn for outdoor dining. Inside: a bright living room, a dining room for ten and a fully fitted kitchen.",
     amenities: ["Private pool", "Pool slide", "Rooftop terrace", "Lawn", "Living room", "Dining room", "Fully equipped kitchen", "Car parking", "Air conditioning"],
     rules: RULES, photos: pics("jasmine-arbour", 14), createdAt: new Date(2),
+  },
+  {
+    // shortcut: name, price, sizes and description are placeholders until the owner sends the real details.
+    _id: "new-villa", name: "New Villa", location: "Udaipur, Rajasthan", price: 30000, guests: 10, bedrooms: 4, bathrooms: 4,
+    description:
+      "A contemporary villa at the foot of the Aravalli hills, with sculpted wavy garden walls and lantern-lit stone paths. The curved private pool sits beside a lawn lined with palms and a shaded verandah for evening drinks. Inside, a double living room and a dining table for eight open onto the pool through floor-to-ceiling glass, under woven bamboo pendants.",
+    amenities: ["Private pool", "Lawn", "Verandah seating", "Living room", "Dining for 8", "Car parking", "Air conditioning"],
+    rules: RULES, photos: pics("new-villa", 4), videos: ["/videos/new-villa-1.mp4"], createdAt: new Date(3),
   },
 ];
