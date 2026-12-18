@@ -61,14 +61,17 @@ function db(): Promise<Db> {
   return g._mongo;
 }
 
-// Insert the brochure villas the first time this database is used. The marker makes it run once, so villas deleted from Telegram stay deleted.
+// Insert each brochure villa the first time this database sees it. A marker per villa means villas added later still get
+// seeded, while villas deleted from Telegram stay deleted.
 async function seedOnce(d: Db) {
-  try {
-    await d.collection<{ _id: string }>("meta").insertOne({ _id: "seeded" });
-  } catch {
-    return; // already seeded (duplicate key)
+  for (const v of SAMPLE_VILLAS) {
+    try {
+      await d.collection<{ _id: string }>("meta").insertOne({ _id: `seeded:${v._id}` });
+    } catch {
+      continue; // already seeded (duplicate key)
+    }
+    await d.collection<Villa>("villas").insertOne(v).catch(() => {});
   }
-  await d.collection<Villa>("villas").insertMany(SAMPLE_VILLAS, { ordered: false }).catch(() => {});
 }
 
 export const villas = async () => (await db()).collection<Villa>("villas");
@@ -124,7 +127,7 @@ const RULES = [
 const pics = (slug: string, n: number) => Array.from({ length: n }, (_, i) => `/images/villas/${slug}-${i + 1}.jpg`);
 
 // Real villas from the owner's brochures. Shown until MongoDB is configured, then seeded into it once.
-// shortcut: prices are placeholders (brochures list none) and Graham's location is assumed; set real values with /edit.
+// shortcut: prices, guest counts and the Graham and Jasmine Arbour locations are placeholders (brochures list none); set real values with /edit.
 const SAMPLE_VILLAS: Villa[] = [
   {
     _id: "house-of-tree", name: "House of Tree", location: "Udaipur, Rajasthan", price: 30000, guests: 8, bedrooms: 4, bathrooms: 4,
@@ -139,5 +142,12 @@ const SAMPLE_VILLAS: Villa[] = [
       "A single-storey white villa with tiled roofs, black-framed glass and a pool that runs the length of the house, set in a wide private lawn. Three airy bedrooms with original art, an open living and dining hall with a kitchen island, and 24/7 service. Add-ons on request: floating breakfast, bartender, live musician, Langa folk party, sound healing and DJ night.",
     amenities: ["Private pool", "Private chef", "24/7 service", "Living room", "Dining room", "Car parking", "Lawn", "Air conditioning"],
     rules: RULES, photos: pics("graham", 11), createdAt: new Date(1),
+  },
+  {
+    _id: "jasmine-arbour", name: "Jasmine Arbour", location: "Udaipur, Rajasthan", price: 45000, guests: 12, bedrooms: 6, bathrooms: 6,
+    description:
+      "A modern two-storey villa with six en-suite bedrooms, a rooftop terrace and hill views on every side. The tiled pool deck has a pool slide, a waterfall and a floating day-bed, with a covered lounge and a wide lawn for outdoor dining. Inside: a bright living room, a dining room for ten and a fully fitted kitchen.",
+    amenities: ["Private pool", "Pool slide", "Rooftop terrace", "Lawn", "Living room", "Dining room", "Fully equipped kitchen", "Car parking", "Air conditioning"],
+    rules: RULES, photos: pics("jasmine-arbour", 14), createdAt: new Date(2),
   },
 ];
